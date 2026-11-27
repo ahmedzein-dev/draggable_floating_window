@@ -1,3 +1,10 @@
+# 0.0.2
+
+## Fixed
+
+- Restored full pub points on Flutter 3.50+: imports that only need the widgets layer now use `package:flutter/widgets.dart`; the remaining `package:flutter/material.dart` imports are kept intentionally (switching to `material_ui` would break apps that still use Flutter's built-in Material) with the new deprecation silenced.
+- README: rewrote the feature list and support sections in plain text, without emoji.
+
 # 0.0.1
 
 Initial release, extracted from the windowing layer of a production Flutter desktop app and

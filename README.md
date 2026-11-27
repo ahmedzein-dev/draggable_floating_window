@@ -31,40 +31,44 @@ minimizing to the dock, maximizing and restoring, and closing a note with unsave
 
 ## Features
 
-### 🪟 Windows
-- 🖱️ **Drag** by the title bar, **resize** from any edge or corner, with resize cursors
-- 📐 **Always inside the stack**: windows are clamped while dragging and resizing, shrink to fit when
-  the stack gets smaller, and spring back when it grows again
-- ⬇️ **Minimize to a dock** along the bottom edge; content keeps its state, scroll position and input
-- ⬆️ **Maximize** with the button or a title bar double-click; restore returns the previous bounds
-- 🔁 **Single-instance windows**: open with an `id`, and opening it again brings the existing one forward
-- 🛑 **Close confirmation** with an async `onCloseRequest`, for unsaved changes
+**Windows**
+- Drag a window by its title bar and resize it from any edge or corner, with the right resize cursors.
+- Windows stay inside the stack. They're clamped while you drag and resize, shrink to fit when the
+  stack gets smaller, and go back to their size when it grows again.
+- Minimize to a dock along the bottom edge. The content keeps its state, scroll position and input.
+- Maximize with the button or by double-clicking the title bar. Restore puts the window back where it was.
+- Open a window with an `id`, and opening that `id` again brings the existing window forward instead
+  of creating a second one.
+- `onCloseRequest` runs before a window closes, and it can be async, which is handy for "you have
+  unsaved changes" prompts.
 
-### 🗂️ Priority stacking
-- 🔝 **Priority bands**: a window with a higher `priority` always stays above lower ones, even while
-  a lower window is active (calculators, tool palettes)
-- 🎯 **Click to raise**: any click inside a window activates it and brings it to the front of its band
-- 🔀 **Change priority at runtime** for a "keep on top" toggle
+**Stacking by priority**
+- A window with a higher `priority` always stays above lower ones, even while a lower window is
+  active. That's what you want for a calculator or a tool palette.
+- Clicking anywhere in a window activates it and brings it to the front of its priority band.
+- You can change a window's priority at runtime, for a "keep on top" toggle.
 
-### 💬 Dialog stacks
-- 🧱 **Window dialogs** block only their window; every other window stays usable
-- 🌐 **Stack dialogs** block every window, for app-level confirmations
-- 📚 **Real stacks**: a dialog opened from a dialog goes on top; closing it returns to the one below
-- ↩️ **`Navigator.pop(context, result)` works** inside both, so `AlertDialog` code works unchanged
-- ⎋ **Escape and the barrier** dismiss, with `barrierDismissible` like `showDialog`
+**Dialogs**
+- A window dialog blocks only its own window, and the other windows stay usable.
+- A stack dialog blocks every window, for app-level confirmations.
+- Dialogs stack: one opened from another goes on top, and closing it brings you back to the one below.
+- `Navigator.pop(context, result)` works inside both kinds, so existing `AlertDialog` code works
+  without changes.
+- Escape and a tap on the barrier dismiss them, controlled by `barrierDismissible` just like
+  `showDialog`.
 
-### ⌨️ Focus management
-- 🔦 **Visible active window**: highlighted title bar, outline, shadow and traffic lights
-- 🧠 **Focus memory**: each window has its own focus scope; coming back to a window returns focus to
-  the field you left
-- ➡️ **Focus handoff**: closing or minimizing the active window activates the most recently used one
-- ⌨️ **Shortcuts**: Ctrl+Tab and Ctrl+Shift+Tab cycle windows, Ctrl+F4 closes; all rebindable
+**Focus**
+- The active window is easy to spot, with a highlighted title bar, outline, shadow and buttons.
+- Each window has its own focus scope, so switching back to a window puts the cursor back in the
+  field you left.
+- When the active window closes or minimizes, the window you used before it becomes active.
+- Ctrl+Tab and Ctrl+Shift+Tab cycle through windows and Ctrl+F4 closes one. You can rebind all of them.
 
-### 🎨 Customization
-- 🎨 **Theme** through `WindowStackThemeData`, also usable as a `ThemeExtension`
-- 🍎 **macOS traffic lights or Windows-style buttons**, built in
-- 🧩 **Custom title bars and dock bars** from building blocks: `WindowDragArea`, `WindowControls`
-- 🌍 **RTL** layouts and translatable button labels
+**Customization**
+- Theme it with `WindowStackThemeData`, which also works as a `ThemeExtension`.
+- macOS-style traffic lights or Windows-style buttons are built in.
+- Build your own title bar or dock bar from `WindowDragArea` and `WindowControls`.
+- Supports RTL layouts, and the button labels can be translated.
 
 ## Installation
 
@@ -417,7 +421,7 @@ keyboard shortcuts, and a minimized dock.
 
 ---
 
-## 📌 Full Example
+## Full example
 
 The [example app](https://github.com/ahmedzein-dev/draggable_floating_window/tree/main/example) is a small
 "Workspace" desktop: notes with close confirmation, a task list with a dialog stack, an always-on-top
@@ -431,13 +435,15 @@ flutter run -d macos
 
 ## Contributing
 
-Contributions are welcome! If you find a bug or have a feature request, please open an issue or submit a pull request.
+Pull requests are welcome. For anything bigger than a small fix, open an issue first so we can talk it through.
 
-## 🙌 Support
+## Support
 
-- 🐛 **Bug reports:** Please open issues on [GitHub Issues](https://github.com/ahmedzein-dev/draggable_floating_window/issues)
-- 💡 **Feature requests:** Share your ideas on [GitHub Discussions](https://github.com/ahmedzein-dev/draggable_floating_window/discussions)
-- ⭐ **Enjoying this package?** Please give it a star on [GitHub](https://github.com/ahmedzein-dev/draggable_floating_window) or like it on [pub.dev](https://pub.dev/packages/draggable_floating_window)
+Found a bug? Open an [issue](https://github.com/ahmedzein-dev/draggable_floating_window/issues).
+Ideas and questions go in [Discussions](https://github.com/ahmedzein-dev/draggable_floating_window/discussions).
+If the package saves you some time, a star on
+[GitHub](https://github.com/ahmedzein-dev/draggable_floating_window) or a like on
+[pub.dev](https://pub.dev/packages/draggable_floating_window) helps others find it.
 
 ## License
 
