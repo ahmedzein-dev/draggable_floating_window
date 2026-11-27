@@ -1,3 +1,9 @@
+# 0.0.3
+
+## Changed
+
+- README: added a few icons back to the feature headings and the Support section.
+
 # 0.0.2
 
 ## Fixed

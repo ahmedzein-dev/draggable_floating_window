@@ -1,6 +1,6 @@
 name: draggable_floating_window
 description: Draggable, resizable floating windows inside your Flutter app. Desktop-style window layer with minimize, maximize, priority stacking, dialog stacks and keyboard focus.
-version: 0.0.2
+version: 0.0.3
 homepage: https://github.com/ahmedzein-dev/draggable_floating_window
 repository: https://github.com/ahmedzein-dev/draggable_floating_window
 issue_tracker: https://github.com/ahmedzein-dev/draggable_floating_window/issues
