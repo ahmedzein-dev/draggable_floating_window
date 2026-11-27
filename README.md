@@ -31,7 +31,8 @@ minimizing to the dock, maximizing and restoring, and closing a note with unsave
 
 ## Features
 
-**Windows**
+### 🪟 Windows
+
 - Drag a window by its title bar and resize it from any edge or corner, with the right resize cursors.
 - Windows stay inside the stack. They're clamped while you drag and resize, shrink to fit when the
   stack gets smaller, and go back to their size when it grows again.
@@ -42,13 +43,15 @@ minimizing to the dock, maximizing and restoring, and closing a note with unsave
 - `onCloseRequest` runs before a window closes, and it can be async, which is handy for "you have
   unsaved changes" prompts.
 
-**Stacking by priority**
+### 🗂️ Stacking by priority
+
 - A window with a higher `priority` always stays above lower ones, even while a lower window is
   active. That's what you want for a calculator or a tool palette.
 - Clicking anywhere in a window activates it and brings it to the front of its priority band.
 - You can change a window's priority at runtime, for a "keep on top" toggle.
 
-**Dialogs**
+### 💬 Dialogs
+
 - A window dialog blocks only its own window, and the other windows stay usable.
 - A stack dialog blocks every window, for app-level confirmations.
 - Dialogs stack: one opened from another goes on top, and closing it brings you back to the one below.
@@ -57,14 +60,16 @@ minimizing to the dock, maximizing and restoring, and closing a note with unsave
 - Escape and a tap on the barrier dismiss them, controlled by `barrierDismissible` just like
   `showDialog`.
 
-**Focus**
+### ⌨️ Focus
+
 - The active window is easy to spot, with a highlighted title bar, outline, shadow and buttons.
 - Each window has its own focus scope, so switching back to a window puts the cursor back in the
   field you left.
 - When the active window closes or minimizes, the window you used before it becomes active.
 - Ctrl+Tab and Ctrl+Shift+Tab cycle through windows and Ctrl+F4 closes one. You can rebind all of them.
 
-**Customization**
+### 🎨 Customization
+
 - Theme it with `WindowStackThemeData`, which also works as a `ThemeExtension`.
 - macOS-style traffic lights or Windows-style buttons are built in.
 - Build your own title bar or dock bar from `WindowDragArea` and `WindowControls`.
@@ -437,11 +442,11 @@ flutter run -d macos
 
 Pull requests are welcome. For anything bigger than a small fix, open an issue first so we can talk it through.
 
-## Support
+## 🙌 Support
 
 Found a bug? Open an [issue](https://github.com/ahmedzein-dev/draggable_floating_window/issues).
 Ideas and questions go in [Discussions](https://github.com/ahmedzein-dev/draggable_floating_window/discussions).
-If the package saves you some time, a star on
+If the package saves you some time, a ⭐ on
 [GitHub](https://github.com/ahmedzein-dev/draggable_floating_window) or a like on
 [pub.dev](https://pub.dev/packages/draggable_floating_window) helps others find it.
 
